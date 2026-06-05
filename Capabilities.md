@@ -1,7 +1,7 @@
 # JobSentinel Current Capabilities
 
 Version: `2.6.4`
-Last updated: June 4, 2026
+Last updated: June 5, 2026
 Status: active readiness work, not a final production-ready claim
 
 This page summarizes current user-facing and developer-facing capabilities.
@@ -134,7 +134,12 @@ JobSentinel can surface:
 - broad or unclear titles;
 - unclear source routes;
 - possible scam signs such as money, checks, fees, sensitive details too early,
-  suspicious domains, or unrealistic pay.
+  messaging-app interviews, suspicious domains, or unrealistic pay.
+
+Sensitive-detail scam cues include both directions of wording, such as requests
+to send details before an interview or wording that starts with "before the
+interview" and then asks for sensitive details. Messaging-app interview cues
+are kept separate from ordinary team-chat wording.
 
 Ghost-job and stale-posting labels do not claim to know employer intent. They
 tell the user when to verify before tailoring.
@@ -173,6 +178,8 @@ Current resume support includes:
 - requirement grouping for required, preferred, and nice-to-have wording;
 - hard-constraint review for work authorization, licenses, screening,
   background checks, location, tools, schedule, and years of experience;
+- **Check must-haves first** status when hard-requirement review rows need
+  truth-first attention, even if no separate hard-risk item is present;
 - application-readability checks for missing headings, table-like extracted
   text, hidden instructions, invisible characters, and image-only resume risk;
 - truthful resume bullet suggestions that preserve user wording and evidence;
@@ -306,13 +313,17 @@ are available, macOS users may need to approve first open through Privacy &
 Security. A public Mac package should have a matching `.sha256` checksum and
 pass the public macOS verifier.
 
+Current macOS full-public readiness is 94%; no-account path completion is 100%.
+The remaining full-public gap requires Apple Developer Program materials for
+Developer ID signing, notarization, stapling, Gatekeeper acceptance, and signed
+public-artifact verification.
+
 ## Current Limitations
 
 - The project is still in active readiness work and should not claim final
   production readiness.
-- Deeper resume requirement review, ghost and stale-posting protection,
-  pay-equity guardrails, guided intake, and broad verification remain active
-  priorities.
+- Resume assistance, ghost and stale-posting protection, pay-risk protection,
+  guided intake, and broad verification remain active priorities.
 - JobSentinel does not guarantee that a posting is real, fair, still open, or
   likely to produce a response.
 - JobSentinel does not replace legal, career, financial, or compensation advice.

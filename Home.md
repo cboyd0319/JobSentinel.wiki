@@ -36,6 +36,8 @@ source of truth for implementation detail, verification, and release work.
 - [Roadmap](https://github.com/cboyd0319/JobSentinel/blob/main/ROADMAP.md) - current priorities and limits.
 - [Active Plan Status](https://github.com/cboyd0319/JobSentinel/blob/main/docs/plans/active/status.md) -
   current restart surface for active work.
+- [v2.9.0 Release Notes](https://github.com/cboyd0319/JobSentinel/blob/main/docs/releases/v2.9.0.md) -
+  user-facing local release candidate summary.
 
 ## Rule 0
 
@@ -82,6 +84,14 @@ The release should attach both archive formats:
 
 Each archive needs a matching `.sha256` sidecar. Use ZIP on Windows when the
 built-in extractor is preferred.
+
+## Backup And Support Notes
+
+Settings backup covers settings, saved searches, and cover letter templates.
+It leaves saved connection details, passwords, tokens, cookies, browser
+sessions, local database records, and safe support reports out. Use a safe
+support report before broader local recovery because full local recovery can
+replace jobs, applications, resumes, notes, reminders, and history.
 
 ## Getting Help
 

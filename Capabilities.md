@@ -163,6 +163,9 @@ Current resume support includes:
   background checks, location, tools, schedule, and years of experience;
 - application-readability checks for missing headings, table-like extracted
   text, hidden instructions, invisible characters, and image-only resume risk;
+- export checks for selectable text, reading order, employer-requested file
+  type, portal auto-fill review, portable local data, and major Greenhouse,
+  Workday, and Taleo / Oracle Recruiting portal field review;
 - truthful resume bullet suggestions that preserve user wording and evidence;
 - resume builder drafts, previews, templates, and exports.
 
@@ -228,6 +231,12 @@ crash recovery, or page error recovery. Reports are sanitized by default and
 should avoid full notes, resumes, full search text, salary floors, secrets,
 private paths, cookies, connection links, tokens, raw field names, or full
 application history.
+
+Settings backup covers settings, saved searches, and cover letter templates.
+The backup leaves saved connection details, passwords, tokens, cookies, browser
+sessions, local database records, and safe support reports out. Full local
+recovery is separate from Settings restore because it can replace jobs,
+applications, resumes, notes, reminders, and history.
 
 ## Privacy, Security, And Responsible AI
 

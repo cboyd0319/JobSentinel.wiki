@@ -11,13 +11,14 @@ source of truth for implementation detail, verification, and release work.
 
 | Topic | Current state |
 | --- | --- |
-| Package metadata version | `2.6.4` |
+| Source version | `2.9.0` in `main`; local pre-release gates pass |
+| Latest published macOS package | Legacy `v2.7.7` no-account universal DMG with matching `.sha256` |
+| Latest full cross-platform release | Legacy `v2.7.5` Windows, macOS, and Linux assets |
+| Pending public assets | Fresh public Windows, Linux, macOS, SBOM, attestation, and Agent Skills assets are still pending for `2.9.0` |
 | macOS readiness | Full-public readiness is 94%; no-account path completion is 100% |
-| Current active plan | Compact active-plan checklist is complete; ongoing work continues in small verified slices |
 | App model | Desktop app built with React 19, TypeScript, Tauri 2, Rust, and SQLite |
 | Data model | Local-first by default, with no hosted account or telemetry requirement |
 | External AI | Optional, disabled by default, preview-gated, and routed through one privacy-first AI gateway |
-| Release path | Windows and Linux installers plus a verified no-account universal macOS package with matching `.sha256` checksum in the current release line |
 
 ## Wiki Pages
 
@@ -33,7 +34,8 @@ source of truth for implementation detail, verification, and release work.
 - [Responsible AI](https://github.com/cboyd0319/JobSentinel/blob/main/RESPONSIBLE_AI.md) - AI use and misuse boundaries.
 - [Architecture](https://github.com/cboyd0319/JobSentinel/blob/main/docs/developer/ARCHITECTURE.md) - technical system map.
 - [Roadmap](https://github.com/cboyd0319/JobSentinel/blob/main/ROADMAP.md) - current priorities and limits.
-- [Active Plan Status](https://github.com/cboyd0319/JobSentinel/blob/main/docs/plans/active/status.md) - current restart surface for active work.
+- [Active Plan Status](https://github.com/cboyd0319/JobSentinel/blob/main/docs/plans/active/status.md) -
+  current restart surface for active work.
 
 ## Rule 0
 
@@ -47,12 +49,31 @@ without a hosted account, telemetry, cloud sync, or external AI provider.
 
 ## macOS Install Note
 
-The current Mac package is a no-account universal DMG. It should include
-`_no-account_` in the filename and have a matching `.dmg.sha256` checksum asset
-on the release. Because the project does not have an Apple Developer Account
-yet, first open may require approval in macOS Privacy & Security. Zero-friction
-Gatekeeper distribution still needs Developer ID signing, notarization,
-stapling, and signed public-artifact verification.
+The current local `2.9.0` no-account universal DMG has been rebuilt from current
+source and verified with checksum, metadata, universal architecture, signature,
+mounted-app launch, installed-app launch, visible-window smoke, and private
+isolated-data checks. Public `2.9.0` macOS assets are not published yet.
+
+Until the project has Apple Developer Program materials, public macOS packages
+must stay clearly labeled as no-account packages, include a matching
+`.dmg.sha256` checksum, and avoid any Gatekeeper-ready claim. First open may
+require approval in macOS Privacy & Security. Zero-friction public distribution
+still needs Developer ID signing, notarization, stapling, and signed
+public-artifact verification.
+
+## Agent Skills Downloads
+
+The `2.9.0` release path includes downloadable Agent Skills archives for job
+search planning, posting-risk review, resume tailoring, form review,
+application tracking, outreach, interview prep, and offer/pay review.
+
+The release should attach both archive formats:
+
+- `JobSentinel-2.9.0-agent-skills.tar.gz`
+- `JobSentinel-2.9.0-agent-skills.zip`
+
+Each archive needs a matching `.sha256` sidecar. Use ZIP on Windows when the
+built-in extractor is preferred.
 
 ## Getting Help
 
@@ -61,4 +82,4 @@ stapling, and signed public-artifact verification.
 - Open a [new issue](https://github.com/cboyd0319/JobSentinel/issues/new).
 - Use the in-app safe support report before sharing problem details.
 
-Last updated: June 5, 2026.
+Last updated: June 19, 2026.

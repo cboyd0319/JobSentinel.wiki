@@ -1,8 +1,8 @@
 # JobSentinel Current Capabilities
 
-Version: `2.6.4`
-Last updated: June 5, 2026
-Status: active readiness work, not a final production-ready claim
+Version: `2.9.0`
+Last updated: June 19, 2026
+Status: local pre-release gates pass; public `2.9.0` assets are still pending
 
 This page summarizes current user-facing and developer-facing capabilities.
 Repository docs remain the source of truth for exact behavior, tests, and
@@ -28,15 +28,15 @@ one privacy-first AI gateway. Core workflows work without external AI.
 | --- | --- |
 | App shell | Desktop app built with React 19, TypeScript, Vite, Tailwind CSS, Tauri 2, Rust, Tokio, SQLite, and SQLx offline mode |
 | Local data | Saved searches, saved jobs, notes, resumes, salary floors, applications, source status, problem history, and support reports stay local by default |
-| Job sources | 12 scheduled source checks plus source-status helpers and user-opened search links |
+| Job sources | Scheduled source checks, source-status helpers, user-opened search links, and reviewed Browser Import |
 | Fit review | Visible local fit estimate using skills/search words, salary, location, company, and freshness |
-| Posting risk | Stale, reposted, vague, missing-pay, broad-title, source-trust, and scam-like cues without claiming employer intent |
+| Posting risk | Stale, reposted, vague, missing-pay, broad-title, source-trust, unsafe-link, and scam-like cues without claiming employer intent |
 | Pay protection | Salary floors, listed-pay review, missing-pay guidance, and evidence-bounded negotiation prep |
 | Resume support | Local resume parsing, readable-text preview, resume/job fit review, requirement review, resume builder, and exports |
 | Application support | Application board, notes, reminders, application profile, screening-answer review, and review-first form help |
 | Alerts | Desktop, email, Slack, Discord, Microsoft Teams, and Telegram channels after user setup |
 | Support | Safe support reports can be copied or saved locally and reviewed before sharing |
-| Backend surface | 201 registered Tauri commands in the current codebase |
+| Agent Skills | Downloadable job-search and resume workflow skills packaged as tar.gz and ZIP archives with checksums |
 
 ## First Run And Saved Searches
 
@@ -63,27 +63,15 @@ default.
 JobSentinel favors official posting sources, public feeds, company career pages,
 and hiring-platform sources.
 
-Scheduled checks currently cover:
+Source checks and helpers include Greenhouse, Lever, RemoteOK,
+WeWorkRemotely, BuiltIn, Startup and tech job posts, JobsWithGPT, Dice, YC
+Startup Jobs, USAJobs, SimplyHired, Glassdoor, Indeed, Wellfound, and
+ZipRecruiter coverage where the source boundary allows it.
 
-- Greenhouse
-- Lever
-- RemoteOK
-- WeWorkRemotely
-- BuiltIn
-- Startup and tech job posts
-- JobsWithGPT
-- Dice
-- YC Startup Jobs
-- USAJobs
-- SimplyHired
-- Glassdoor
-
-Source-check helpers also cover Indeed, Wellfound, and ZipRecruiter
-availability checks.
-
-LinkedIn is a user-opened search-link destination. JobSentinel does not log in
-to LinkedIn, collect LinkedIn session credentials, call private LinkedIn
-systems, or read LinkedIn pages in the background.
+LinkedIn is a user-opened search-link and user-clicked Browser Import path.
+JobSentinel does not log in to LinkedIn, collect LinkedIn session credentials,
+call private LinkedIn systems, monitor LinkedIn in the background, or read
+LinkedIn result lists automatically.
 
 Source checks:
 
@@ -113,12 +101,10 @@ Visible fit factors are:
 - company preferences;
 - freshness.
 
-Fit labels include Strong Fit, Good Fit, Possible Fit, Needs Review, and No Fit
-Yet. Invalid, missing, or out-of-range scores show unavailable copy instead of
-misleading zero-fit results.
-
 Fit details explain what matched, what did not match, which saved setting
 affected the result, and what the user can change if the result is not useful.
+Invalid, missing, or out-of-range scores show unavailable copy instead of
+misleading zero-fit results.
 
 ## Posting Risk And Scam Cues
 
@@ -133,13 +119,9 @@ JobSentinel can surface:
 - missing listed pay;
 - broad or unclear titles;
 - unclear source routes;
+- unsafe or private job links;
 - possible scam signs such as money, checks, fees, sensitive details too early,
   messaging-app interviews, suspicious domains, or unrealistic pay.
-
-Sensitive-detail scam cues include both directions of wording, such as requests
-to send details before an interview or wording that starts with "before the
-interview" and then asks for sensitive details. Messaging-app interview cues
-are kept separate from ordinary team-chat wording.
 
 Ghost-job and stale-posting labels do not claim to know employer intent. They
 tell the user when to verify before tailoring.
@@ -169,7 +151,8 @@ Resume workflows are local and sensitive by default.
 
 Current resume support includes:
 
-- PDF, DOCX, TXT, and Markdown resume parsing;
+- PDF, DOCX, TXT, Markdown, HTML, and JSON Resume handling where locally
+  supported;
 - local rejection of resume files over 10 MB before managed local storage;
 - readable-text preview without exposing saved local file paths;
 - resume library and active-resume selection;
@@ -178,8 +161,6 @@ Current resume support includes:
 - requirement grouping for required, preferred, and nice-to-have wording;
 - hard-constraint review for work authorization, licenses, screening,
   background checks, location, tools, schedule, and years of experience;
-- **Check must-haves first** status when hard-requirement review rows need
-  truth-first attention, even if no separate hard-risk item is present;
 - application-readability checks for missing headings, table-like extracted
   text, hidden instructions, invisible characters, and image-only resume risk;
 - truthful resume bullet suggestions that preserve user wording and evidence;
@@ -238,6 +219,10 @@ Local-first data includes:
 - notification preferences;
 - problem history and safe support reports.
 
+Runtime credential commands, scheduler, notifications, and smoke tests use
+encrypted SQLite vault storage. File-backed app data opens through SQLCipher,
+and passive status/list checks stay non-interactive.
+
 Safe support reports can be copied or saved from Settings, App Problem History,
 crash recovery, or page error recovery. Reports are sanitized by default and
 should avoid full notes, resumes, full search text, salary floors, secrets,
@@ -250,7 +235,7 @@ Current safeguards include:
 
 - no telemetry requirement;
 - local SQLite storage by default;
-- OS keyring storage for credentials where needed;
+- encrypted local vault storage for saved secrets;
 - no full database uploads;
 - no automatic saved-resume uploads;
 - no external AI by default;
@@ -266,6 +251,24 @@ External AI can be used only as an assistive layer after opt-in. It must not
 submit applications, fabricate qualifications, hide keywords, add prompt
 injection, manipulate employer screening systems, infer protected traits, solve
 CAPTCHAs, or send full local database dumps.
+
+## Agent Skills
+
+The repository includes downloadable Agent Skills for:
+
+- job-search planning;
+- job-posting risk review;
+- resume tailoring;
+- application-form review;
+- application tracking;
+- networking outreach;
+- interview prep;
+- offer and pay review.
+
+Each skill uses a compact `SKILL.md`, optional deeper references, templates,
+handoffs to adjacent skills, and `agents/openai.yaml` metadata. The release
+path packages the skill directory as both tar.gz and ZIP archives with matching
+checksums.
 
 ## Developer And Harness Capabilities
 
@@ -287,63 +290,29 @@ The repository uses a maintained harness for agent-assisted work:
 - repo bloat checks;
 - harness scoring and session snapshots.
 
-Common verification commands include:
-
-```bash
-npm run harness:check
-npm run harness:score
-npm run lint
-npm run test:run
-npm run build
-cd src-tauri && cargo fmt --all -- --check
-cd src-tauri && cargo clippy -- -D warnings
-cd src-tauri && cargo test --lib
-```
-
-The smallest relevant check should run first; broader checks are used when risk
-or shared behavior increases.
+Current local pre-release evidence includes harness 100, docs, bloat, release
+version/readiness/dependency/skills checks, security sensors, npm audit, cargo
+audit/deny, doctor and doctor:e2e, script tests, frontend tests, lint/build,
+Rust fmt/clippy/lib/all-target tests, full E2E budget, and local macOS
+DMG/SBOM/skills staging checks.
 
 ## Platform And Release Posture
 
 Primary targets are Windows 11+, macOS, and Linux.
 
-The current release line includes Windows and Linux installers plus a verified
-no-account universal macOS package. Until Developer ID signing and notarization
-are available, macOS users may need to approve first open through Privacy &
-Security. A public Mac package should have a matching `.sha256` checksum and
-pass the public macOS verifier.
+The current source version is `2.9.0`, but public `2.9.0` assets are not
+published yet. The latest published macOS package remains the legacy `v2.7.7`
+no-account universal DMG with matching checksum. The latest full
+cross-platform public release remains legacy `v2.7.5`.
+
+The current local `2.9.0` no-account universal DMG was rebuilt from current
+source and verified with checksum, metadata, universal architecture, signature,
+mounted-app launch, installed-app launch, visible-window smoke, and private
+isolated-data checks. Local staging also generated the macOS SPDX SBOM,
+manifest, attestation subject checksum, Agent Skills tar.gz, Agent Skills ZIP,
+and matching archive checksums.
 
 Current macOS full-public readiness is 94%; no-account path completion is 100%.
 The remaining full-public gap requires Apple Developer Program materials for
 Developer ID signing, notarization, stapling, Gatekeeper acceptance, and signed
 public-artifact verification.
-
-## Current Limitations
-
-- The project is still in active readiness work and should not claim final
-  production readiness.
-- Resume assistance, ghost and stale-posting protection, pay-risk protection,
-  guided intake, and broad verification remain active priorities.
-- JobSentinel does not guarantee that a posting is real, fair, still open, or
-  likely to produce a response.
-- JobSentinel does not replace legal, career, financial, or compensation advice.
-- Some job sources may degrade or block automated checks; user-opened search
-  links remain the correct path for sources that should not be checked in the
-  background.
-
-## Source Docs
-
-- [README](https://github.com/cboyd0319/JobSentinel#readme)
-- [Quick Start](https://github.com/cboyd0319/JobSentinel/blob/main/docs/user/QUICK_START.md)
-- [Privacy](https://github.com/cboyd0319/JobSentinel/blob/main/PRIVACY.md)
-- [Responsible AI](https://github.com/cboyd0319/JobSentinel/blob/main/RESPONSIBLE_AI.md)
-- [Job Sources](https://github.com/cboyd0319/JobSentinel/blob/main/docs/features/scrapers.md)
-- [Fit Review](https://github.com/cboyd0319/JobSentinel/blob/main/docs/features/smart-scoring.md)
-- [Ghost Detection](https://github.com/cboyd0319/JobSentinel/blob/main/docs/features/ghost-detection.md)
-- [Pay Protection](https://github.com/cboyd0319/JobSentinel/blob/main/docs/features/salary-ai.md)
-- [Resume Match](https://github.com/cboyd0319/JobSentinel/blob/main/docs/features/resume-matcher.md)
-- [Application Assist](https://github.com/cboyd0319/JobSentinel/blob/main/docs/features/one-click-apply.md)
-- [Notifications](https://github.com/cboyd0319/JobSentinel/blob/main/docs/features/notifications.md)
-- [Local Job-Search Data](https://github.com/cboyd0319/JobSentinel/blob/main/docs/features/user-data-management.md)
-- [Architecture](https://github.com/cboyd0319/JobSentinel/blob/main/docs/developer/ARCHITECTURE.md)
-- [Active Plan Status](https://github.com/cboyd0319/JobSentinel/blob/main/docs/plans/active/status.md)

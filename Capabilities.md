@@ -305,6 +305,12 @@ published yet. The latest published macOS package remains the legacy `v2.7.7`
 no-account universal DMG with matching checksum. The latest full
 cross-platform public release remains legacy `v2.7.5`.
 
+The no-account `2.9.0` release path can publish signed Windows installers when
+credentials exist, or explicitly `_unsigned` Windows MSI and setup EXE assets
+when they do not. The same path keeps the no-account macOS DMG, Linux AppImage
+and deb assets, checksums, SBOMs, attestations, and Agent Skills downloads
+gated before public release.
+
 The current local `2.9.0` no-account universal DMG was rebuilt from current
 source and verified with checksum, metadata, universal architecture, signature,
 mounted-app launch, installed-app launch, visible-window smoke, and private

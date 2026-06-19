@@ -14,7 +14,7 @@ source of truth for implementation detail, verification, and release work.
 | Source version | `2.9.0` in `main`; local pre-release gates pass |
 | Latest published macOS package | Legacy `v2.7.7` no-account universal DMG with matching `.sha256` |
 | Latest full cross-platform release | Legacy `v2.7.5` Windows, macOS, and Linux assets |
-| Pending public assets | Fresh public Windows, Linux, macOS, SBOM, attestation, and Agent Skills assets are still pending for `2.9.0` |
+| Pending public assets | Fresh public Windows MSI/setup EXE, Linux, macOS, SBOM, attestation, and Agent Skills assets are still pending for `2.9.0` |
 | macOS readiness | Full-public readiness is 94%; no-account path completion is 100% |
 | App model | Desktop app built with React 19, TypeScript, Tauri 2, Rust, and SQLite |
 | Data model | Local-first by default, with no hosted account or telemetry requirement |
@@ -46,6 +46,14 @@ and privacy-preserving defaults.
 Core workflows work locally. Job tracking, saved searches, application notes,
 salary floors, resume records, source status, and safe support reports work
 without a hosted account, telemetry, cloud sync, or external AI provider.
+
+## Windows Install Note
+
+The `2.9.0` no-account release path can publish both Windows MSI and setup EXE
+assets. If Windows signing credentials are unavailable, those installer
+filenames must include `_unsigned` and each installer must have a matching
+`.sha256` checksum. Windows SmartScreen warnings are expected for unsigned or
+new, low-reputation installers.
 
 ## macOS Install Note
 

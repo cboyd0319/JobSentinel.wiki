@@ -34,9 +34,25 @@ one privacy-first AI gateway. Core workflows work without external AI.
 | Pay protection | Salary floors, listed-pay review, missing-pay guidance, and evidence-bounded negotiation prep |
 | Resume support | Local resume parsing, readable-text preview, resume/job fit review, requirement review, resume builder, and exports |
 | Application support | Application board, notes, reminders, application profile, screening-answer review, and review-first form help |
+| Local match intelligence | Governed Qwen3 embeddings, bounded Qwen3 reranking, exact skill matching, BM25, blockers, seniority, and evidence signals in embedded-ML builds |
 | Alerts | Desktop, email, Slack, Discord, Microsoft Teams, and Telegram channels after user setup |
 | Support | Safe support reports can be copied or saved locally and reviewed before sharing |
 | Agent Skills | Downloadable job-search and resume workflow skills packaged as tar.gz and ZIP archives with checksums |
+
+## Under The Hood
+
+JobSentinel is more than a local tracker. The `2.9.0` release line includes:
+
+| Mechanic | Why it matters |
+| --- | --- |
+| Qwen3 local matching | Qwen3-Embedding-0.6B retrieves meaningful resume/job passages and Qwen3-Reranker-0.6B reranks bounded candidates so direct evidence can beat keyword-only near misses. |
+| Hybrid scoring | Dense retrieval, BM25, exact skills, required coverage, seniority, blockers, evidence classes, and provenance stay inspectable. |
+| Model governance | `models.lock.toml` pins model identity, revisions, hashes, sizes, licenses, backends, instruction profiles, thresholds, and fallback behavior. |
+| Source taxonomy | Official feeds, employer career pages, ATS families, regional boards, public boards, restricted sources, search links, and manual paths are separated. |
+| Restricted-source Workbench | Sign-in-backed sources stay user-started and visible, without stored cookies, tokens, browser storage, or hidden page state. |
+| Privacy-first AI gateway | External providers stay optional, disabled by default, preview-gated, and routed through approval and metadata-only local logging. |
+| Safe local operations | Saved secrets use the local vault; safe support reports are review-first; release assets include checksums, SBOMs, and attestations. |
+| Agent Skills packaging | Job-search workflows ship as validated ZIP and tar.gz skill archives with checksums. |
 
 ## First Run And Saved Searches
 

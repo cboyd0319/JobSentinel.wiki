@@ -1,8 +1,8 @@
 # JobSentinel Current Capabilities
 
 Version: `2.9.0`
-Last updated: June 19, 2026
-Status: local pre-release gates pass; public `2.9.0` assets are still pending
+Last updated: June 20, 2026
+Status: current `2.9.0` release-line capability map
 
 This page summarizes current user-facing and developer-facing capabilities.
 Repository docs remain the source of truth for exact behavior, tests, and
@@ -299,33 +299,23 @@ The repository uses a maintained harness for agent-assisted work:
 - repo bloat checks;
 - harness scoring and session snapshots.
 
-Current local pre-release evidence includes harness 100, docs, bloat, release
-version/readiness/dependency/skills checks, security sensors, npm audit, cargo
-audit/deny, doctor and doctor:e2e, script tests, frontend tests, lint/build,
-Rust fmt/clippy/lib/all-target tests, full E2E budget, and local macOS
-DMG/SBOM/skills staging checks.
+Current release evidence includes harness 100, docs, bloat, release
+version/readiness/dependency/skills checks, security sensors, script tests,
+frontend tests, lint/build, Rust checks, E2E coverage, and public artifact
+verification for published release assets.
 
 ## Platform And Release Posture
 
 Primary targets are Windows 11+, macOS, and Linux.
 
-The current source version is `2.9.0`, but public `2.9.0` assets are not
-published yet. The latest published macOS package remains the legacy `v2.7.7`
-no-account universal DMG with matching checksum. The latest full
-cross-platform public release remains legacy `v2.7.5`.
+Use the [latest GitHub release](https://github.com/cboyd0319/JobSentinel/releases/latest)
+for packages, checksums, SBOMs, attestations, and Agent Skills archives.
 
-The no-account `2.9.0` release path can publish signed Windows installers when
+The no-account `2.9.0` release line can publish signed Windows installers when
 credentials exist, or explicitly `_unsigned` Windows MSI and setup EXE assets
-when they do not. The same path keeps the no-account macOS DMG, Linux AppImage
-and deb assets, checksums, SBOMs, attestations, and Agent Skills downloads
-gated before public release.
-
-The current local `2.9.0` no-account universal DMG was rebuilt from current
-source and verified with checksum, metadata, universal architecture, signature,
-mounted-app launch, installed-app launch, visible-window smoke, and private
-isolated-data checks. Local staging also generated the macOS SPDX SBOM,
-manifest, attestation subject checksum, Agent Skills tar.gz, Agent Skills ZIP,
-and matching archive checksums.
+when they do not. The same release line includes no-account macOS DMG support,
+Linux AppImage and deb assets, checksums, SBOMs, attestations, Agent Skills
+tar.gz, Agent Skills ZIP, and matching archive checksums.
 
 Current macOS full-public readiness is 94%; no-account path completion is 100%.
 The remaining full-public gap requires Apple Developer Program materials for

@@ -11,10 +11,9 @@ source of truth for implementation detail, verification, and release work.
 
 | Topic | Current state |
 | --- | --- |
-| Source version | `2.9.0` in `main`; local pre-release gates pass |
-| Latest published macOS package | Legacy `v2.7.7` no-account universal DMG with matching `.sha256` |
-| Latest full cross-platform release | Legacy `v2.7.5` Windows, macOS, and Linux assets |
-| Pending public assets | Fresh public Windows MSI/setup EXE, Linux, macOS, SBOM, attestation, and Agent Skills assets are still pending for `2.9.0` |
+| Source version | `2.9.0` in `main` |
+| Downloads | Use the [latest GitHub release](https://github.com/cboyd0319/JobSentinel/releases/latest) and verify matching `.sha256` checksums |
+| Release assets | Built from version tags with installer checksums, SBOMs, attestations, and Agent Skills archives |
 | macOS readiness | Full-public readiness is 94%; no-account path completion is 100% |
 | App model | Desktop app built with React 19, TypeScript, Tauri 2, Rust, and SQLite |
 | Data model | Local-first by default, with no hosted account or telemetry requirement |
@@ -37,7 +36,7 @@ source of truth for implementation detail, verification, and release work.
 - [Active Plan Status](https://github.com/cboyd0319/JobSentinel/blob/main/docs/plans/active/status.md) -
   current restart surface for active work.
 - [v2.9.0 Release Notes](https://github.com/cboyd0319/JobSentinel/blob/main/docs/releases/v2.9.0.md) -
-  user-facing local release candidate summary.
+  user-facing release-line summary.
 
 ## Rule 0
 
@@ -51,18 +50,12 @@ without a hosted account, telemetry, cloud sync, or external AI provider.
 
 ## Windows Install Note
 
-The `2.9.0` no-account release path can publish both Windows MSI and setup EXE
-assets. If Windows signing credentials are unavailable, those installer
-filenames must include `_unsigned` and each installer must have a matching
-`.sha256` checksum. Windows SmartScreen warnings are expected for unsigned or
-new, low-reputation installers.
+Windows releases can include MSI and setup EXE assets. If Windows signing
+credentials are unavailable, installer filenames must include `_unsigned` and
+each installer must have a matching `.sha256` checksum. Windows SmartScreen
+warnings are expected for unsigned or new, low-reputation installers.
 
 ## macOS Install Note
-
-The current local `2.9.0` no-account universal DMG has been rebuilt from current
-source and verified with checksum, metadata, universal architecture, signature,
-mounted-app launch, installed-app launch, visible-window smoke, and private
-isolated-data checks. Public `2.9.0` macOS assets are not published yet.
 
 Until the project has Apple Developer Program materials, public macOS packages
 must stay clearly labeled as no-account packages, include a matching
@@ -73,7 +66,7 @@ public-artifact verification.
 
 ## Agent Skills Downloads
 
-The `2.9.0` release path includes downloadable Agent Skills archives for job
+The `2.9.0` release line includes downloadable Agent Skills archives for job
 search planning, posting-risk review, resume tailoring, form review,
 application tracking, outreach, interview prep, and offer/pay review.
 
@@ -100,4 +93,4 @@ replace jobs, applications, resumes, notes, reminders, and history.
 - Open a [new issue](https://github.com/cboyd0319/JobSentinel/issues/new).
 - Use the in-app safe support report before sharing problem details.
 
-Last updated: June 19, 2026.
+Last updated: June 20, 2026.

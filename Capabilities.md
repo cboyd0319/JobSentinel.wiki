@@ -1,12 +1,14 @@
 # JobSentinel Current Capabilities
 
-Version: `2.9.0`
-Last updated: June 20, 2026
-Status: current `2.9.0` release-line capability map
+Version: `2.9.1`
+Last updated: June 22, 2026
+Status: current `2.9.1` maintenance capability map
 
 This page summarizes current user-facing and developer-facing capabilities.
 Repository docs remain the source of truth for exact behavior, tests, and
-release readiness.
+release readiness. `2.9.1` preserves the `2.9.0` product behavior while
+refreshing dependencies, release metadata, validation evidence, and repo
+maintainability.
 
 ## Product Boundary
 
@@ -41,7 +43,7 @@ one privacy-first AI gateway. Core workflows work without external AI.
 
 ## Under The Hood
 
-JobSentinel is more than a local tracker. The `2.9.0` release line includes:
+JobSentinel is more than a local tracker. The `2.9.x` release line includes:
 
 | Mechanic | Why it matters |
 | --- | --- |
@@ -315,10 +317,11 @@ The repository uses a maintained harness for agent-assisted work:
 - repo bloat checks;
 - harness scoring and session snapshots.
 
-Current release evidence includes harness 100, docs, bloat, release
+Current local `2.9.1` evidence includes harness 100, docs, bloat, release
 version/readiness/dependency/skills checks, security sensors, script tests,
-frontend tests, lint/build, Rust checks, E2E coverage, and public artifact
-verification for published release assets.
+frontend tests, lint/build, Rust checks, E2E coverage, and startup keyboard
+shortcut validation. Public artifact verification remains tied to the published
+release assets on GitHub Releases.
 
 ## Platform And Release Posture
 
@@ -327,7 +330,7 @@ Primary targets are Windows 11+, macOS, and Linux.
 Use the [latest GitHub release](https://github.com/cboyd0319/JobSentinel/releases/latest)
 for packages, checksums, SBOMs, attestations, and Agent Skills archives.
 
-The no-account `2.9.0` release line can publish signed Windows installers when
+The no-account `2.9.1` release line can publish signed Windows installers when
 credentials exist, or explicitly `_unsigned` Windows MSI and setup EXE assets
 when they do not. The same release line includes no-account macOS DMG support,
 Linux AppImage and deb assets, checksums, SBOMs, attestations, Agent Skills

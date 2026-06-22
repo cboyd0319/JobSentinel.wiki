@@ -11,7 +11,7 @@ source of truth for implementation detail, verification, and release work.
 
 | Topic | Current state |
 | --- | --- |
-| Source version | `2.9.0` in `main` |
+| Source version | `2.9.1` maintenance line in `main` |
 | Downloads | Use the [latest GitHub release](https://github.com/cboyd0319/JobSentinel/releases/latest) and verify matching `.sha256` checksums |
 | Release assets | Built from version tags with installer checksums, SBOMs, attestations, and Agent Skills archives |
 | macOS readiness | Full-public readiness is 94%; no-account path completion is 100% |
@@ -35,7 +35,7 @@ source of truth for implementation detail, verification, and release work.
 - [Roadmap](https://github.com/cboyd0319/JobSentinel/blob/main/ROADMAP.md) - current priorities and limits.
 - [Active Plan Status](https://github.com/cboyd0319/JobSentinel/blob/main/docs/plans/active/status.md) -
   current restart surface for active work.
-- [v2.9.0 Release Notes](https://github.com/cboyd0319/JobSentinel/blob/main/docs/releases/v2.9.0.md) -
+- [v2.9.1 Release Notes](https://github.com/cboyd0319/JobSentinel/blob/main/docs/releases/v2.9.1.md) -
   user-facing release-line summary.
 
 ## Rule 0
@@ -66,14 +66,14 @@ public-artifact verification.
 
 ## Agent Skills Downloads
 
-The `2.9.0` release line includes downloadable Agent Skills archives for job
+The `2.9.1` release line includes downloadable Agent Skills archives for job
 search planning, posting-risk review, resume tailoring, form review,
 application tracking, outreach, interview prep, and offer/pay review.
 
 The release should attach both archive formats:
 
-- `JobSentinel-2.9.0-agent-skills.tar.gz`
-- `JobSentinel-2.9.0-agent-skills.zip`
+- `JobSentinel-2.9.1-agent-skills.tar.gz`
+- `JobSentinel-2.9.1-agent-skills.zip`
 
 Each archive needs a matching `.sha256` sidecar. Use ZIP on Windows when the
 built-in extractor is preferred.
@@ -93,4 +93,4 @@ replace jobs, applications, resumes, notes, reminders, and history.
 - Open a [new issue](https://github.com/cboyd0319/JobSentinel/issues/new).
 - Use the in-app safe support report before sharing problem details.
 
-Last updated: June 20, 2026.
+Last updated: June 22, 2026.
